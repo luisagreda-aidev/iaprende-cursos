@@ -1,0 +1,324 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  /* Use Geist Sans as the default font */
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  /* Ensure body doesn't prevent background visibility */
+  background-color: transparent;
+  position: relative; /* Needed for pseudo-element positioning */
+  z-index: 0; /* Ensure body is behind foreground content */
+}
+
+/* Animated Gradient Background */
+body::before {
+  content: "";
+  position: fixed; /* Cover the whole viewport */
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1; /* Place it behind all content */
+  background: linear-gradient(
+    -45deg,
+    hsl(180 100% 80% / 0.6), /* Light Teal */
+    hsl(210 100% 90% / 0.6), /* Light Blue */
+    hsl(180 100% 70% / 0.6), /* Medium Teal */
+    hsl(210 100% 85% / 0.6)  /* Medium Blue */
+  );
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  opacity: 0.6; /* Adjust overall opacity */
+}
+
+.dark body::before {
+   background: linear-gradient(
+    -45deg,
+    hsl(180 80% 20% / 0.7), /* Dark Teal */
+    hsl(210 60% 15% / 0.7), /* Dark Blue */
+    hsl(180 80% 15% / 0.7), /* Darker Teal */
+    hsl(210 60% 10% / 0.7)  /* Darker Blue */
+  );
+  background-size: 400% 400%;
+  animation: gradientBG 20s ease infinite reverse; /* Slower and reversed for dark */
+  opacity: 0.8; /* Slightly more opaque for dark */
+}
+
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Floating Shapes Background (Alternative/Addition) */
+@layer base {
+  .floating-shapes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+  }
+
+  .floating-shapes span {
+    position: absolute;
+    display: block;
+    list-style: none;
+    width: 20px;
+    height: 20px;
+    background: hsl(var(--primary) / 0.2); /* Use theme color with low opacity */
+    animation: float 25s linear infinite;
+    bottom: -150px; /* Start below screen */
+    border-radius: 50%; /* Make them circles */
+  }
+
+  .dark .floating-shapes span {
+     background: hsl(var(--primary) / 0.3);
+  }
+
+  .floating-shapes span:nth-child(1) { left: 25%; width: 80px; height: 80px; animation-delay: 0s; }
+  .floating-shapes span:nth-child(2) { left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; }
+  .floating-shapes span:nth-child(3) { left: 70%; width: 20px; height: 20px; animation-delay: 4s; }
+  .floating-shapes span:nth-child(4) { left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+  .floating-shapes span:nth-child(5) { left: 65%; width: 20px; height: 20px; animation-delay: 0s; }
+  .floating-shapes span:nth-child(6) { left: 75%; width: 110px; height: 110px; animation-delay: 3s; }
+  .floating-shapes span:nth-child(7) { left: 35%; width: 150px; height: 150px; animation-delay: 7s; }
+  .floating-shapes span:nth-child(8) { left: 50%; width: 25px; height: 25px; animation-delay: 15s; animation-duration: 45s; }
+  .floating-shapes span:nth-child(9) { left: 20%; width: 15px; height: 15px; animation-delay: 2s; animation-duration: 35s; }
+  .floating-shapes span:nth-child(10) { left: 85%; width: 150px; height: 150px; animation-delay: 0s; animation-duration: 11s; }
+
+
+  @keyframes float {
+    0% {
+      transform: translateY(0) rotate(0deg);
+      opacity: 1;
+      border-radius: 0%;
+    }
+    100% {
+      transform: translateY(-1000px) rotate(720deg);
+      opacity: 0;
+       border-radius: 50%;
+    }
+  }
+}
+
+
+@layer base {
+  :root {
+    /* --- Light Theme --- */
+    /* Core */
+    --background: 0 0% 100%; /* Keep background fully opaque or slightly transparent if needed elsewhere */
+    --foreground: 210 10% 20%;
+    --muted: 0 0% 95%; /* Slightly darker gray */
+    --muted-foreground: 210 10% 45%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 10% 20%;
+    --border: 210 20% 88%; /* Lighter border */
+    --input: 210 20% 92%; /* Slightly adjusted input */
+    --ring: 180 100% 35%; /* Teal ring for focus */
+
+    /* Cards (Glassmorphism Enabled) */
+    --card: 0 0% 100% / 0.6; /* White with transparency */
+    --card-foreground: 210 10% 15%; /* Darker text for better contrast on glass */
+
+    /* Primary (Teal) */
+    --primary: 180 100% 30%; /* Slightly darker teal for better visibility */
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary (Light Gray/Blue) */
+    --secondary: 210 60% 97%; /* Very light blue */
+    --secondary-foreground: 180 70% 30%; /* Teal text on secondary */
+
+    /* Accent (Light Teal/Blue) */
+    --accent: 180 90% 95% / 0.7; /* Very light teal with transparency */
+    --accent-foreground: 180 100% 25%;
+
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Sidebar (Glassmorphism Enabled) */
+    --sidebar-background: 210 100% 96% / 0.7; /* Soft Blue with transparency */
+    --sidebar-foreground: 210 10% 25%;
+    --sidebar-primary: 180 100% 30%; /* Consistent with main primary */
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 180 90% 90% / 0.8; /* Light teal hover */
+    --sidebar-accent-foreground: 180 100% 20%; /* Darker teal text */
+    --sidebar-border: 210 100% 90% / 0.5; /* Transparent border */
+    --sidebar-ring: 180 100% 35%;
+
+    /* Chart Colors */
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+
+    /* Radius */
+    --radius: 0.75rem; /* Slightly larger radius */
+
+    /* Typography */
+     --tw-prose-body: hsl(var(--foreground));
+      --tw-prose-headings: hsl(var(--primary));
+      --tw-prose-lead: hsl(var(--muted-foreground));
+      --tw-prose-links: hsl(var(--primary));
+      --tw-prose-bold: hsl(var(--foreground));
+      --tw-prose-counters: hsl(var(--muted-foreground));
+      --tw-prose-bullets: hsl(var(--border));
+      --tw-prose-hr: hsl(var(--border));
+      --tw-prose-quotes: hsl(var(--foreground));
+      --tw-prose-quote-borders: hsl(var(--border));
+      --tw-prose-captions: hsl(var(--muted-foreground));
+      --tw-prose-code: hsl(var(--primary)); /* Color for inline code */
+      --tw-prose-pre-code: hsl(var(--card-foreground)); /* Color for code blocks text */
+      --tw-prose-pre-bg: hsl(var(--card) / 0.8); /* Background for code blocks */
+      --tw-prose-th-borders: hsl(var(--border));
+      --tw-prose-td-borders: hsl(var(--border));
+
+  }
+
+  .dark {
+    /* --- Dark Theme --- */
+    /* Core */
+    --background: 210 10% 10%; /* Dark background */
+    --foreground: 210 20% 95%; /* Lighter text */
+    --muted: 210 10% 20%;
+    --muted-foreground: 210 15% 65%;
+    --popover: 210 10% 8%; /* Very dark popover */
+    --popover-foreground: 210 20% 95%;
+    --border: 210 10% 30%;
+    --input: 210 10% 25%;
+    --ring: 180 80% 60%; /* Lighter Teal ring */
+
+    /* Cards (Glassmorphism Enabled) */
+    --card: 210 15% 15% / 0.65; /* Dark translucent */
+    --card-foreground: 210 20% 90%; /* Light text */
+
+    /* Primary (Teal) */
+    --primary: 180 80% 55%; /* Brighter Teal */
+    --primary-foreground: 210 10% 10%;
+
+    /* Secondary (Dark Gray/Blue) */
+    --secondary: 210 10% 22%; /* Slightly lighter dark */
+    --secondary-foreground: 180 70% 70%; /* Lighter teal text */
+
+    /* Accent (Darker Teal) */
+    --accent: 180 80% 30% / 0.7; /* Dark Teal with transparency */
+    --accent-foreground: 0 0% 98%;
+
+    /* Destructive */
+    --destructive: 0 63% 50%; /* Adjusted red */
+    --destructive-foreground: 0 0% 98%;
+
+    /* Sidebar (Glassmorphism Enabled) */
+    --sidebar-background: 210 20% 12% / 0.75; /* Darker translucent blue */
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 180 80% 55%; /* Consistent with main primary */
+    --sidebar-primary-foreground: 210 10% 10%;
+    --sidebar-accent: 180 70% 40% / 0.8; /* Teal hover */
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 210 10% 35% / 0.5; /* Transparent border */
+    --sidebar-ring: 180 80% 60%;
+
+    /* Chart Colors */
+    --chart-1: 12 76% 71%;
+    --chart-2: 173 58% 49%;
+    --chart-3: 197 37% 34%;
+    --chart-4: 43 74% 76%;
+    --chart-5: 27 87% 77%;
+
+     /* Typography Dark */
+      --tw-prose-body: hsl(var(--foreground));
+      --tw-prose-headings: hsl(var(--primary));
+      --tw-prose-lead: hsl(var(--muted-foreground));
+      --tw-prose-links: hsl(var(--primary));
+      --tw-prose-bold: hsl(var(--foreground));
+      --tw-prose-counters: hsl(var(--muted-foreground));
+      --tw-prose-bullets: hsl(var(--border));
+      --tw-prose-hr: hsl(var(--border));
+      --tw-prose-quotes: hsl(var(--foreground));
+      --tw-prose-quote-borders: hsl(var(--border));
+      --tw-prose-captions: hsl(var(--muted-foreground));
+      --tw-prose-code: hsl(var(--primary)); /* Color for inline code */
+      --tw-prose-pre-code: hsl(var(--card-foreground)); /* Color for code blocks text */
+      --tw-prose-pre-bg: hsl(var(--card) / 0.8); /* Background for code blocks */
+      --tw-prose-th-borders: hsl(var(--border));
+      --tw-prose-td-borders: hsl(var(--border));
+
+      /* Invert specific colors */
+      --tw-prose-invert-body: hsl(var(--foreground));
+      --tw-prose-invert-headings: hsl(var(--primary));
+      --tw-prose-invert-lead: hsl(var(--muted-foreground));
+      --tw-prose-invert-links: hsl(var(--primary));
+      --tw-prose-invert-bold: hsl(var(--foreground));
+      --tw-prose-invert-counters: hsl(var(--muted-foreground));
+      --tw-prose-invert-bullets: hsl(var(--border));
+      --tw-prose-invert-hr: hsl(var(--border));
+      --tw-prose-invert-quotes: hsl(var(--foreground));
+      --tw-prose-invert-quote-borders: hsl(var(--border));
+      --tw-prose-invert-captions: hsl(var(--muted-foreground));
+      --tw-prose-invert-code: hsl(var(--primary)); /* Color for inline code */
+      --tw-prose-invert-pre-code: hsl(var(--card-foreground)); /* Color for code blocks text */
+      --tw-prose-invert-pre-bg: hsl(var(--card) / 0.8); /* Background for code blocks */
+      --tw-prose-invert-th-borders: hsl(var(--border));
+      --tw-prose-invert-td-borders: hsl(var(--border));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply text-foreground; /* Removed bg-background to allow body::before to show */
+    font-feature-settings: "rlig" 1,"calt" 1;
+  }
+}
+
+/* Glassmorphism Styles */
+@layer components {
+  .glassmorphism-card {
+    @apply bg-card/60 backdrop-blur-lg border border-white/10 shadow-lg;
+     /* Fallback for browsers that don't support backdrop-filter */
+    background-color: hsla(var(--card-hsl) / 0.6); /* Use HSL for opacity */
+  }
+  .glassmorphism-sidebar {
+     @apply bg-sidebar-background/70 backdrop-blur-xl border border-white/5 shadow-md; /* Corrected variable name */
+    /* Fallback */
+    background-color: hsla(var(--sidebar-background-hsl) / 0.7); /* Use HSL for opacity */
+  }
+  /* Ensure HSL variables are defined for the fallbacks */
+  :root {
+    --card-hsl: 0 0% 100%;
+    --sidebar-background-hsl: 210 100% 96%;
+  }
+  .dark {
+    --card-hsl: 210 15% 15%;
+    --sidebar-background-hsl: 210 20% 12%;
+  }
+
+}
+
+/* Ensure syntax highlighter background is transparent */
+.prose pre {
+    background-color: transparent !important; /* Override default prose bg for code blocks */
+    @apply p-0; /* Remove padding from prose pre tag */
+}
+
+/* Style the syntax highlighter container */
+.prose div[data-rehype-pretty-code-fragment] > div {
+    @apply bg-card/80 border border-border/50 rounded-md p-4 overflow-x-auto; /* Use theme colors for code block */
+}
+
+.dark .prose div[data-rehype-pretty-code-fragment] > div {
+     @apply bg-card/80 border-border/50;
+}
